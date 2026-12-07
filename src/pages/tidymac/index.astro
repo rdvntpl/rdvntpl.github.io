@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const features = [
+    {
+        title: 'Clean with confidence',
+        description:
+            'Scan well-known locations for caches, logs, temporary files, old installers and more. Review every file and its size before anything is removed.',
+        detail: 'Nothing is removed until you confirm. Items go to the Trash by default.'
+    },
+    {
+        title: 'Made for developers',
+        description:
+            'Reclaim space from Xcode, simulators and the caches of Swift Package Manager, npm, Bun, pip, Homebrew, Gradle, Cargo and more.',
+        detail: 'Find forgotten project folders like node_modules, .build, Pods and .venv.'
+    },
+    {
+        title: 'Uninstall apps completely',
+        description:
+            'Remove an app alongside its preferences, containers, caches, launch agents and saved state, matched by bundle ID.',
+        detail: 'Find leftovers from apps you have already removed, too.'
+    },
+    {
+        title: 'Find large and old files',
+        description:
+            'Surface files over a size you choose or files you have not opened in months.',
+        detail: 'Sort the results and decide what deserves your attention.'
+    },
+    {
+        title: 'Useful Mac maintenance',
+        description:
+            'Refresh DNS, rebuild Spotlight or Launch Services, reset Quick Look and thin Time Machine local snapshots.',
+        detail: 'Only maintenance tools available on your Mac are shown.'
+    },
+    {
+        title: 'Keep a full history',
+        description:
+            'Review every cleaning, uninstall and maintenance run, including the outcome for each file.',
+        detail: 'Filter, search and export your activity history to CSV.'
+    }
+];
+
+const safeguards = [
+    'Only scans an allow-list of known locations',
+    'Leaves Documents, Desktop, Photos, Mail and Keychains alone',
+    'Skips caches belonging to running apps',
+    'Lets you exclude folders you want to keep',
+    'Permanent deletion is an opt-in setting'
+];
+---
+
+<BaseLayout
+    title="TidyMac — Deep Clean & Mac Maintenance"
+    description="A free, private Mac cleaner that shows you every file first. Clean safely, reclaim developer space and maintain your Mac with TidyMac."
+    showHeader={false}
+    showNav={false}
+    showFooter={false}
+>
+    <nav class="mb-12 flex items-center justify-between gap-4 border-b border-dashed border-main pb-5" aria-label="TidyMac navigation">
+        <a class="font-serif text-xl font-medium tracking-tight hover:underline hover:underline-offset-4" href="/tidymac/">
+            TidyMac
+        </a>
+        <div class="flex flex-wrap items-center justify-end gap-x-5 gap-y-2 text-sm">
+            <a class="hover:underline hover:underline-offset-4" href="#features">Features</a>
+            <a class="hover:underline hover:underline-offset-4" href="/tidymac/privacy-policy/">Privacy</a>
+            <a
+                class="hover:underline hover:underline-offset-4"
+                href="https://buymeacoffee.com/rdvn.tpl"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Support development
+            </a>
+        </div>
+    </nav>
+
+    <header class="relative overflow-hidden border border-dashed border-main bg-muted/50 px-6 py-12 sm:px-10 sm:py-16">
+        <p class="mb-5 text-sm font-medium tracking-[0.16em] text-main/60 uppercase">A cleaner Mac, on your terms</p>
+        <h1 class="max-w-3xl font-serif text-5xl leading-[1.05] font-medium tracking-tight sm:text-6xl">
+            Deep clean your Mac. <span class="italic">Keep control.</span>
+        </h1>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-main/75">
+            TidyMac finds caches, developer clutter and app leftovers, then shows you every file before you decide what to do.
+            No guesswork. No surprises.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <span class="inline-flex items-center gap-2 border border-main/30 px-4 py-2 text-sm font-medium">
+                <span class="h-2 w-2 rounded-full bg-main"></span>
+                Coming soon to the Mac App Store
+            </span>
+            <a class="text-sm underline decoration-dashed underline-offset-4 hover:decoration-solid" href="#features">
+                Explore TidyMac
+            </a>
+        </div>
+        <p class="mt-6 text-sm text-main/60">Free · macOS 14 Sonoma or later · Apple silicon and Intel</p>
+    </header>
+
+    <section class="py-14 sm:py-20" aria-labelledby="how-it-works">
+        <div class="grid gap-8 sm:grid-cols-[1fr_1.2fr] sm:gap-12">
+            <div>
+                <p class="mb-3 text-sm font-medium tracking-[0.16em] text-main/60 uppercase">A safer way to clean</p>
+                <h2 id="how-it-works" class="font-serif text-3xl leading-tight font-medium sm:text-4xl">
+                    See what will change before it does.
+                </h2>
+            </div>
+            <div class="space-y-4 text-base leading-relaxed text-main/75">
+                <p>
+                    TidyMac scans well-known locations and gives you a clear list of files with their sizes. Safe items can be selected
+                    for you; anything that deserves a second look is left unselected.
+                </p>
+                <p>
+                    Nothing is removed until you confirm, and items go to the Trash by default so you can change your mind. TidyMac
+                    avoids system folders and personal folders such as Documents, Desktop, Photos, Mail and Keychains.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="scroll-mt-8 border-t border-dashed border-main py-14 sm:py-20" aria-labelledby="features-heading">
+        <p class="mb-3 text-sm font-medium tracking-[0.16em] text-main/60 uppercase">More than a cleaner</p>
+        <h2 id="features-heading" class="mb-9 font-serif text-3xl font-medium sm:text-4xl">Make room for what matters.</h2>
+        <div class="grid gap-px border border-main/20 bg-main/20 sm:grid-cols-2">
+            {
+                features.map((feature, index) => (
+                    <article class="bg-main p-6 sm:p-8">
+                        <p class="mb-5 font-mono text-xs text-main/50">0{index + 1}</p>
+                        <h3 class="font-serif text-xl font-medium">{feature.title}</h3>
+                        <p class="mt-3 text-sm leading-relaxed text-main/75">{feature.description}</p>
+                        <p class="mt-4 text-sm leading-relaxed">{feature.detail}</p>
+                    </article>
+                ))
+            }
+        </div>
+    </section>
+
+    <section class="border-y border-dashed border-main py-14 sm:py-20" aria-labelledby="safety-heading">
+        <div class="grid gap-8 sm:grid-cols-[1fr_1.2fr] sm:gap-12">
+            <div>
+                <p class="mb-3 text-sm font-medium tracking-[0.16em] text-main/60 uppercase">Private by design</p>
+                <h2 id="safety-heading" class="font-serif text-3xl leading-tight font-medium sm:text-4xl">
+                    Your Mac stays yours.
+                </h2>
+            </div>
+            <div>
+                <p class="mb-5 leading-relaxed text-main/75">
+                    No accounts, analytics, ads or network connections. Scans and activity history stay on your Mac.
+                </p>
+                <ul class="space-y-3">
+                    {safeguards.map((safeguard) => <li class="flex gap-3 text-sm leading-relaxed"><span aria-hidden="true">—</span><span>{safeguard}</span></li>)}
+                </ul>
+                <a
+                    class="mt-6 inline-block text-sm underline decoration-dashed underline-offset-4 hover:decoration-solid"
+                    href="/tidymac/privacy-policy/"
+                >
+                    Read the TidyMac privacy policy
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-14 text-center sm:py-20" aria-labelledby="tidymac-cta">
+        <p class="mb-3 text-sm font-medium tracking-[0.16em] text-main/60 uppercase">Less clutter, more clarity</p>
+        <h2 id="tidymac-cta" class="font-serif text-3xl font-medium sm:text-4xl">A little more breathing room.</h2>
+        <p class="mx-auto mt-4 max-w-xl leading-relaxed text-main/75">
+            TidyMac is free. If it saves you space or time, you can support its development.
+        </p>
+        <a
+            class="mt-7 inline-flex border border-main px-5 py-3 text-sm font-medium transition-colors hover:bg-muted"
+            href="https://buymeacoffee.com/rdvn.tpl"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Support TidyMac
+        </a>
+    </section>
+
+    <footer class="border-t border-dashed border-main py-6 text-sm text-main/60">
+        <div class="flex flex-wrap justify-between gap-3">
+            <span>TidyMac by Rıdvan Topal</span>
+            <a class="hover:text-main hover:underline hover:underline-offset-4" href="/tidymac/privacy-policy/">Privacy Policy</a>
+        </div>
+    </footer>
+</BaseLayout>
