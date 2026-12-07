@@ -5,9 +5,9 @@ import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Nav from '../components/Nav.astro';
 
-export type Props = HeadProps & { showHeader?: boolean };
+export type Props = HeadProps & { showHeader?: boolean; showNav?: boolean; showFooter?: boolean };
 
-const { showHeader = true, ...head } = Astro.props;
+const { showHeader = true, showNav = true, showFooter = true, ...head } = Astro.props;
 ---
 
 <!doctype html>
@@ -23,12 +23,12 @@ const { showHeader = true, ...head } = Astro.props;
     </head>
     <body class="bg-main text-main">
         <div class="flex flex-col min-h-screen px-4 md:px-8">
-            <Nav />
+            {showNav && <Nav />}
             {showHeader && <Header />}
             <main class="grow w-full max-w-3xl mx-auto">
                 <slot />
             </main>
-            <Footer />
+            {showFooter && <Footer />}
         </div>
     </body>
 </html>

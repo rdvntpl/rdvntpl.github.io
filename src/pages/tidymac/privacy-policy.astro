@@ -6,6 +6,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     title="TidyMac Privacy Policy"
     description="Privacy policy for TidyMac, the native Mac cleaner and maintenance app."
     showHeader={false}
+    showNav={false}
+    showFooter={false}
 >
     <nav class="mb-10 flex items-center justify-between border-b border-dashed border-main pb-5" aria-label="TidyMac navigation">
         <a class="font-serif text-xl font-medium tracking-tight hover:underline hover:underline-offset-4" href="/tidymac/">
@@ -66,4 +68,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             <a href="mailto:rdvn.tpl@gmail.com">rdvn.tpl@gmail.com</a>.
         </p>
     </article>
+    <footer class="mt-14 border-t border-dashed border-main py-6 text-sm text-main/60">
+        <div class="flex flex-wrap justify-between gap-3">
+            <span>© 2026 Rıdvan Topal</span>
+            <a class="hover:text-main hover:underline hover:underline-offset-4" href="/tidymac/">TidyMac home</a>
+        </div>
+    </footer>
 </BaseLayout>
